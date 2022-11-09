@@ -27,7 +27,7 @@ const process = (data)=>{//Codes you want to run when you received a message fro
 
 scloudjs.setdatas("username","password:","project id",process);//Config some datas
 
-const func = async()=>{//実行
+const func = async()=>{//run
 
     await scloudjs.login();//Login to scratch
     await scloudjs.connect();//Connect to scratch server
