@@ -1,42 +1,42 @@
 # NEW ScloudJS v1.0
+[Description(EN)](https://github.com/xxXFreezerXxx/newscloudjs)
+昔作った[Scloudjs](https://github.com/xxXFreezerXxx/ScloudJS)をnpmで使用可能にし、使い勝手を向上させたものです。
 
-I remade old [Scloudjs](https://github.com/xxXFreezerXxx/ScloudJS) for better usability like make it able to use it as a package, better interface and so on.
-
-## requirements
-Node.js (Should be new and stable version)
-## Usage
-1. Setup & Download package
+## 必要なもの
+Node.js (古すぎないバージョン)
+## 使い方
+1. npmからパッケージをダウンロード&セットアップ
 ```
 npm init -y
 npm i scloudjs
 ```
-2. Create javascript and write a few codes
+2. Javascriptファイルを作成していろいろ書く
 
-# Code examples
+# コード例
 ```
-const scloudjs = require("scloudjs"); //Able to use ScloudJS as a module
-let clouddatas = new Object();//Cloud variable's data will be written here
+const scloudjs = require("scloudjs"); //scloudjsをモジュールとして使えるようにする
+let clouddatas = new Object();//このオブジェクトにクラウド変数のデータが入る
 
-const process = (data)=>{//Codes you want to run when you received a message from server
-   const temp = scloudjs.parsedata(data,clouddatas);//sort datas
-   clouddatas = temp.clouddatas;//Cloud variable's data
-   const changedlists = temp.changedlists;//List of cloud variables that has been changed
-   scloudjs.sendtocloud("HOST",19);//Change value "HOST" to 19
-   clouddatas["HOST"].value = 19 //Config your object because you'll not receive message when you send datas.
+const process = (data)=>{//メッセージを受け取ったときにどんな処理をするかを設定する
+   const temp = scloudjs.parsedata(data,clouddatas);//受け取ったメッセージを整理する
+   clouddatas = temp.clouddatas;//クラウド変数のデータ
+   const changedlists = temp.changedlists;//変更された変数一覧
+   scloudjs.sendtocloud("HOST",19);//変数HOSTを19にする
+   clouddatas["HOST"].value = 19 //自分で設定したクラウド変数はメッセージとしてデータをもらうことができないので自分で設定する
 };
 
-scloudjs.setdatas("username","password:","project id",process);//Config some datas
+scloudjs.setdatas("username","password:","接続したいプロジェクトのid",process);//いろいろデータを設定する
 
-const func = async()=>{//run
+const func = async()=>{//実行
 
-    await scloudjs.login();//Login to scratch
-    await scloudjs.connect();//Connect to scratch server
-    await scloudjs.handshake();//connect to your project
+    await scloudjs.login();//scratchにログイン
+    await scloudjs.connect();//scratchのクラウド変数サーバーに接続
+    await scloudjs.handshake();//プロジェクトに接続
 };
 func();
 
 ```
-## etc
-I recommend to use[ScloudJS GUI Edition](https://github.com/xxXFreezerXxx/ScloudjsGUI) if you don't have enough coding skills.
+## その他
+プログラミングの知識がない方はブラウザ上で操作できる[ScloudJS GUI Edition](https://github.com/xxXFreezerXxx/ScloudjsGUI)を使うことをお勧めします。
 ## credit
 libraries used : ws
