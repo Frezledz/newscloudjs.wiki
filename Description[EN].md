@@ -12,7 +12,7 @@ npm i scloudjs
 ```
 2. Create javascript and write a few codes
 
-# コード例
+# Code examples
 ```
 const scloudjs = require("scloudjs"); //Able to use ScloudJS as a module
 let clouddatas = new Object();//Cloud variable's data will be written here
