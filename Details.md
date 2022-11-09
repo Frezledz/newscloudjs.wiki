@@ -1,2 +1,1 @@
-# Details
-come soon
+Getting ready...
